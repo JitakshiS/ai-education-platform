@@ -1,26 +1,133 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --cream: #f1efe9;
+  --ink: #131313;
+  --peach: #f8d8b9;
+  --lavender: #cfc7f4;
+  --lime: #d7f04d;
+  --sky: #bfdcf4;
+  --rose: #f4c6d2;
+  --card: #ffffff;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-cream: var(--cream);
+  --color-ink: var(--ink);
+  --color-peach: var(--peach);
+  --color-lavender: var(--lavender);
+  --color-lime: var(--lime);
+  --color-sky: var(--sky);
+  --color-rose: var(--rose);
+  --color-card: var(--card);
+  --font-sans: var(--font-inter);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-inter), sans-serif;
+}
+
+::selection {
+  background: var(--lime);
+  color: var(--ink);
+}
+
+.tile {
+  border-radius: 16px;
+}
+
+.tilt-l {
+  transform: rotate(-3deg);
+}
+
+.tilt-r {
+  transform: rotate(3deg);
+}
+
+.tilt-l-sm {
+  transform: rotate(-1.5deg);
+}
+
+.tilt-r-sm {
+  transform: rotate(1.5deg);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--card);
+  border-radius: 14px;
+  padding: 0.55rem 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  box-shadow: 0 2px 10px rgba(19, 19, 19, 0.07);
+}
+
+.btn-ink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  background: var(--ink);
+  color: #fff;
+  border-radius: 18px;
+  padding: 1rem 1.8rem;
+  font-weight: 700;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn-ink:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(19, 19, 19, 0.25);
+}
+
+.btn-ink:disabled {
+  opacity: 0.4;
+  transform: none;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--tilt, 0deg));
+  }
+  50% {
+    transform: translateY(-8px) rotate(var(--tilt, 0deg));
+  }
+}
+
+.floaty {
+  animation: floaty 5s ease-in-out infinite;
+}
+
+@keyframes pop-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.92) rotate(var(--tilt, 0deg));
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(var(--tilt, 0deg));
+  }
+}
+
+.pop-in {
+  animation: pop-in 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+
+@keyframes bar-fill {
+  from {
+    width: 0;
+  }
+}
+
+.bar-fill {
+  animation: bar-fill 0.8s ease-out both;
 }

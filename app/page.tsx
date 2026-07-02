@@ -1,65 +1,97 @@
-import Image from "next/image";
+import Link from "next/link";
 
-export default function Home() {
+const FLOATING_TILES = [
+  { label: "MARKETING", tilt: "-6deg", top: "12%", left: "6%", delay: "0s" },
+  { label: "SALES", tilt: "4deg", top: "8%", right: "10%", delay: "0.6s" },
+  { label: "HR", tilt: "-3deg", top: "38%", left: "3%", delay: "1.2s" },
+  { label: "FINANCE", tilt: "5deg", top: "34%", right: "5%", delay: "0.3s" },
+  { label: "DESIGN", tilt: "-5deg", top: "62%", left: "8%", delay: "0.9s" },
+  { label: "OPS", tilt: "3deg", top: "58%", right: "9%", delay: "1.5s" },
+] as const;
+
+export default function Landing() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <main className="flex-1 relative overflow-hidden">
+      <div className="hidden md:block">
+        {FLOATING_TILES.map((tile) => (
+          <span
+            key={tile.label}
+            className="chip floaty absolute select-none"
+            style={{
+              top: tile.top,
+              left: "left" in tile ? tile.left : undefined,
+              right: "right" in tile ? tile.right : undefined,
+              ["--tilt" as string]: tile.tilt,
+              animationDelay: tile.delay,
+            }}
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+            {tile.label}
+          </span>
+        ))}
+      </div>
+
+      <div className="absolute top-[18%] right-[22%] hidden lg:block text-peach text-7xl select-none floaty" style={{ ["--tilt" as string]: "12deg" }}>
+        ✳
+      </div>
+      <div className="absolute bottom-[16%] left-[20%] hidden lg:block text-lavender text-6xl select-none floaty" style={{ ["--tilt" as string]: "-8deg", animationDelay: "0.8s" }}>
+        ✳
+      </div>
+
+      <div className="max-w-3xl mx-auto px-6 pt-20 pb-16 md:pt-32 text-center relative">
+        <p className="chip tilt-l-sm mb-8">knack ✳ learn AI by doing</p>
+
+        <h1 className="text-5xl md:text-7xl font-black leading-[1.02] mb-6" style={{ letterSpacing: "-0.025em" }}>
+          AI fluency for
+          <br />
+          your{" "}
+          <span className="inline-block bg-lime tile px-3 py-1 tilt-r-sm">
+            actual job
+          </span>
+        </h1>
+
+        <p className="text-lg md:text-xl text-ink/70 max-w-xl mx-auto mb-10 font-medium">
+          Not another video course. Knack builds lessons around your industry
+          and your level, then makes you practice on real work scenarios with a
+          coach that reads every word.
+        </p>
+
+        <Link href="/onboarding" className="btn-ink text-lg">
+          Start learning
+          <span aria-hidden>&rarr;&#xFE0E;</span>
+        </Link>
+
+        <div className="mt-20 grid md:grid-cols-3 gap-5 text-left">
+          <div className="bg-peach tile p-6 tilt-l-sm pop-in" style={{ animationDelay: "0.1s" }}>
+            <p className="text-3xl mb-3" aria-hidden>🎯</p>
+            <h3 className="font-black text-lg mb-1">Built for you</h3>
+            <p className="text-ink/70 font-medium text-sm">
+              Every lesson is generated for your industry, your role, and where
+              you are on your AI journey. A marketer and an accountant never
+              see the same course.
+            </p>
+          </div>
+          <div className="bg-lavender tile p-6 pop-in" style={{ animationDelay: "0.25s" }}>
+            <p className="text-3xl mb-3" aria-hidden>🛠️</p>
+            <h3 className="font-black text-lg mb-1">Learn by doing</h3>
+            <p className="text-ink/70 font-medium text-sm">
+              Short lessons, then straight into practice: real scenarios from
+              your working life, graded with feedback that actually teaches.
+            </p>
+          </div>
+          <div className="bg-sky tile p-6 tilt-r-sm pop-in" style={{ animationDelay: "0.4s" }}>
+            <p className="text-3xl mb-3" aria-hidden>🔥</p>
+            <h3 className="font-black text-lg mb-1">Actually fun</h3>
+            <p className="text-ink/70 font-medium text-sm">
+              Streaks, XP, and levels keep you coming back. Five minutes a day
+              beats a weekend workshop you forget by Monday.
+            </p>
+          </div>
         </div>
-      </main>
-    </div>
+
+        <p className="mt-16 text-sm font-semibold text-ink/40">
+          Marketing track is live. Sales, HR, and Finance are next.
+        </p>
+      </div>
+    </main>
   );
 }
