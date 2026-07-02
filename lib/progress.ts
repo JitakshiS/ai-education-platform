@@ -22,7 +22,13 @@ export function saveProfile(profile: Profile) {
 }
 
 export function loadProgress(): Progress {
-  const empty: Progress = { xp: 0, streak: 0, lastActiveDay: "", completed: [] };
+  const empty: Progress = {
+    xp: 0,
+    streak: 0,
+    lastActiveDay: "",
+    completed: [],
+    completedMissions: [],
+  };
   if (typeof window === "undefined") return empty;
   try {
     const raw = localStorage.getItem(PROGRESS_KEY);
@@ -49,6 +55,30 @@ export function completeLesson(lessonId: string, xpEarned: number): Progress {
 
   localStorage.setItem(PROGRESS_KEY, JSON.stringify(progress));
   return progress;
+}
+
+export function completeMission(missionId: string, xpEarned: number): Progress {
+  const progress = loadProgress();
+  const today = todayKey();
+
+  if (progress.lastActiveDay !== today) {
+    const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+    progress.streak = progress.lastActiveDay === yesterday ? progress.streak + 1 : 1;
+    progress.lastActiveDay = today;
+  }
+
+  progress.completedMissions = progress.completedMissions ?? [];
+  if (!progress.completedMissions.includes(missionId)) {
+    progress.completedMissions.push(missionId);
+    progress.xp += xpEarned;
+  }
+
+  localStorage.setItem(PROGRESS_KEY, JSON.stringify(progress));
+  return progress;
+}
+
+export function resetProgress() {
+  localStorage.removeItem(PROGRESS_KEY);
 }
 
 export function levelForXp(xp: number): { name: string; next: number } {

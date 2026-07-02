@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { MARKETING_TRACK, LEVEL_LABELS } from "@/lib/curriculum";
 import { loadProfile, loadProgress, levelForXp } from "@/lib/progress";
 import type { Profile, Progress } from "@/lib/types";
+import TabBar from "@/components/TabBar";
 
 const COLOR_CLASSES: Record<string, string> = {
   peach: "bg-peach",
@@ -38,7 +39,7 @@ export default function Learn() {
   const pct = Math.round((progress.completed.length / allLessons.length) * 100);
 
   return (
-    <main className="flex-1 max-w-2xl mx-auto w-full px-6 py-10">
+    <main className="flex-1 max-w-2xl mx-auto w-full px-5 pt-10 pb-28">
       <header className="flex items-center justify-between mb-10">
         <div>
           <p className="text-sm font-bold text-ink/50 uppercase tracking-wider">
@@ -148,6 +149,8 @@ export default function Learn() {
       <p className="mt-14 text-center text-sm font-semibold text-ink/40">
         knack ✳ five minutes a day beats a weekend workshop
       </p>
+
+      <TabBar active="learn" />
     </main>
   );
 }

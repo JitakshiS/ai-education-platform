@@ -63,4 +63,15 @@ export interface Progress {
   streak: number;
   lastActiveDay: string;
   completed: string[];
+  completedMissions?: string[];
+}
+
+export interface ObjectiveResult {
+  met: boolean;
+  note: string;
+}
+
+export interface MissionEvaluation {
+  objectives: ObjectiveResult[];
+  coachNote: string;
 }
