@@ -49,13 +49,23 @@ export interface LessonMeta {
   minutes: number;
   xp: number;
   color: "peach" | "lavender" | "lime" | "sky" | "rose";
+  brief?: string;
 }
 
 export interface Unit {
   id: string;
   title: string;
   tagline: string;
+  story: string;
   lessons: LessonMeta[];
+}
+
+export interface Testimonial {
+  missionId: string;
+  client: string;
+  company: string;
+  text: string;
+  date: string;
 }
 
 export interface Progress {
@@ -74,4 +84,5 @@ export interface ObjectiveResult {
 export interface MissionEvaluation {
   objectives: ObjectiveResult[];
   coachNote: string;
+  clientTestimonial?: string | null;
 }

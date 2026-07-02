@@ -4,7 +4,12 @@ import { use, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { findMission } from "@/lib/missions";
-import { loadProfile, loadProgress, completeMission } from "@/lib/progress";
+import {
+  loadProfile,
+  loadProgress,
+  completeMission,
+  saveTestimonial,
+} from "@/lib/progress";
 import type { MissionEvaluation, Profile } from "@/lib/types";
 
 interface ChatMessage {
@@ -124,6 +129,15 @@ export default function MissionWorkspace({
         );
         if (allMet && !completed) {
           completeMission(id, mission.xp);
+          if (data.evaluation.clientTestimonial) {
+            saveTestimonial({
+              missionId: id,
+              client: mission.client,
+              company: mission.company,
+              text: data.evaluation.clientTestimonial,
+              date: new Date().toISOString().slice(0, 10),
+            });
+          }
           setCompleted(true);
         }
       }
@@ -157,10 +171,18 @@ export default function MissionWorkspace({
       {showBrief && (
         <div className="absolute inset-0 z-40 bg-ink/40 backdrop-blur-sm grid place-items-center p-5">
           <div className="bg-cream tile p-6 max-w-md w-full pop-in max-h-[85vh] overflow-y-auto">
-            <p className="chip tilt-l-sm mb-4">your mission brief</p>
+            <p className="chip tilt-l-sm mb-4">incoming gig</p>
             <h2 className="text-2xl font-black mb-3" style={{ letterSpacing: "-0.02em" }}>
               {mission.emoji} {mission.title}
             </h2>
+            <div className="bg-peach tile p-4 mb-4 tilt-r-sm">
+              <p className="font-medium text-sm italic leading-relaxed mb-2">
+                {mission.clientIntro}
+              </p>
+              <p className="font-black text-xs uppercase tracking-wider text-ink/60">
+                {mission.client} ✳ {mission.company}
+              </p>
+            </div>
             <p className="font-medium text-ink/75 leading-relaxed mb-5">
               {mission.scenario}
             </p>
@@ -175,7 +197,7 @@ export default function MissionWorkspace({
               ))}
             </div>
             <button onClick={() => setShowBrief(false)} className="btn-ink w-full">
-              Enter the workspace <span aria-hidden>&rarr;&#xFE0E;</span>
+              Take the gig <span aria-hidden>&rarr;&#xFE0E;</span>
             </button>
           </div>
         </div>
@@ -199,7 +221,7 @@ export default function MissionWorkspace({
           })}
           {evaluation && (
             <p className="mt-3 bg-lavender tile px-3 py-2 text-sm font-medium">
-              🎧 {evaluation.coachNote}
+              🎧 Wren: {evaluation.coachNote}
             </p>
           )}
         </div>
@@ -276,7 +298,7 @@ export default function MissionWorkspace({
             disabled={checking || messages.length === 0}
             className="w-full text-center py-2.5 font-bold text-sm text-ink/50 hover:text-ink disabled:opacity-40 transition-colors"
           >
-            {checking ? "Coach is reviewing your work…" : "🎧 Call the coach to check your progress"}
+            {checking ? "Wren is reviewing your work…" : "🎧 Call Wren to check your progress"}
           </button>
         </div>
       </footer>
@@ -288,14 +310,24 @@ export default function MissionWorkspace({
             <div className="bg-cream tile p-6 max-w-md w-full pop-in text-center">
               <p className="text-5xl mb-3">🏆</p>
               <h2 className="text-3xl font-black mb-1" style={{ letterSpacing: "-0.025em" }}>
-                Mission complete
+                Gig delivered
               </h2>
               <p className="font-bold text-ink/60 mb-5">
                 {alreadyDone ? "Replayed like a pro" : `+${mission.xp} XP earned`}
               </p>
+              {evaluation?.clientTestimonial && (
+                <div className="bg-lime tile px-4 py-3 text-left mb-3">
+                  <p className="text-sm font-medium italic mb-1">
+                    &ldquo;{evaluation.clientTestimonial}&rdquo;
+                  </p>
+                  <p className="font-black text-xs uppercase tracking-wider text-ink/60">
+                    {mission.client} ✳ {mission.company} ✳ added to your reputation
+                  </p>
+                </div>
+              )}
               {evaluation && (
                 <p className="bg-lavender tile px-4 py-3 text-sm font-medium text-left mb-6">
-                  🎧 {evaluation.coachNote}
+                  🎧 Wren: {evaluation.coachNote}
                 </p>
               )}
               <Link href="/studio" className="btn-ink w-full">

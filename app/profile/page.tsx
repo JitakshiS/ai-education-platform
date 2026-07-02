@@ -7,11 +7,12 @@ import { MARKETING_MISSIONS } from "@/lib/missions";
 import {
   loadProfile,
   loadProgress,
+  loadTestimonials,
   saveProfile,
   resetProgress,
   levelForXp,
 } from "@/lib/progress";
-import type { Level, Profile, Progress } from "@/lib/types";
+import type { Level, Profile, Progress, Testimonial } from "@/lib/types";
 import TabBar from "@/components/TabBar";
 
 const LEVELS: { id: Level; label: string }[] = [
@@ -24,6 +25,7 @@ export default function ProfilePage() {
   const router = useRouter();
   const [profile, setProfile] = useState<Profile | null>(null);
   const [progress, setProgress] = useState<Progress | null>(null);
+  const [testimonials, setTestimonials] = useState<Testimonial[]>([]);
   const [confirmReset, setConfirmReset] = useState(false);
 
   useEffect(() => {
@@ -34,6 +36,7 @@ export default function ProfilePage() {
     }
     setProfile(p);
     setProgress(loadProgress());
+    setTestimonials(loadTestimonials());
   }, [router]);
 
   if (!profile || !progress) return null;
@@ -84,6 +87,40 @@ export default function ProfilePage() {
         </div>
       </div>
 
+      <section className="mb-8">
+        <h2 className="font-black text-lg mb-1" style={{ letterSpacing: "-0.02em" }}>
+          Your reputation
+        </h2>
+        <p className="text-ink/50 font-medium text-sm mb-4">
+          What clients say after you deliver a Studio gig.
+        </p>
+        {testimonials.length === 0 ? (
+          <div className="bg-card tile p-5 shadow-sm text-center">
+            <p className="text-2xl mb-2" aria-hidden>🪺</p>
+            <p className="font-bold text-sm text-ink/50">
+              No reviews yet. Finish a gig in the Studio and your first client
+              review lands here.
+            </p>
+          </div>
+        ) : (
+          <div className="flex flex-col gap-3">
+            {testimonials.map((t, i) => (
+              <div
+                key={t.missionId}
+                className={`bg-card tile p-4 shadow-sm ${
+                  i % 2 === 0 ? "tilt-l-sm" : "tilt-r-sm"
+                }`}
+              >
+                <p className="font-medium text-sm italic mb-2">&ldquo;{t.text}&rdquo;</p>
+                <p className="font-black text-xs uppercase tracking-wider text-ink/50">
+                  {t.client} ✳ {t.company}
+                </p>
+              </div>
+            ))}
+          </div>
+        )}
+      </section>
+
       <section className="bg-card tile p-5 shadow-sm mb-6">
         <h2 className="font-black mb-1">Your AI level</h2>
         <p className="text-ink/50 font-medium text-sm mb-4">
@@ -118,6 +155,7 @@ export default function ProfilePage() {
               onClick={() => {
                 resetProgress();
                 setProgress(loadProgress());
+                setTestimonials([]);
                 setConfirmReset(false);
               }}
               className="tile bg-rose px-4 py-3 font-bold text-sm flex-1"

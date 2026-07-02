@@ -95,6 +95,7 @@ export async function POST(request: Request) {
         {
           role: "user",
           content: `Create the lesson "${lesson.title}" (${lesson.blurb}) from the unit "${unit.title}" for this learner:
+${lesson.brief ? `\nContent brief, cover this ground accurately:\n${lesson.brief}\n` : ""}
 - Name: ${name || "the learner"}
 - Industry: ${industry || "Marketing"}
 - Role: ${role || "Marketer"}

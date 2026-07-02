@@ -329,7 +329,7 @@ export default function LessonPlayer({
             disabled={grading || answer.trim().length < 10}
             className="btn-ink w-full"
           >
-            {grading ? "Your coach is reading…" : "Submit for coaching"}
+            {grading ? "Wren is reading…" : "Send it to Wren"}
             {!grading && <span aria-hidden>&rarr;&#xFE0E;</span>}
           </button>
         </div>
@@ -347,6 +347,9 @@ export default function LessonPlayer({
 
           <div className="text-left flex flex-col gap-4 mb-8">
             <div className="bg-ink text-white tile p-5 tilt-l-sm">
+              <p className="font-black text-xs uppercase tracking-wider text-lime mb-1">
+                🎧 Wren, your coach
+              </p>
               <p className="font-bold">{grade.headline}</p>
             </div>
 

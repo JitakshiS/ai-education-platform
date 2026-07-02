@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { MARKETING_TRACK, LEVEL_LABELS } from "@/lib/curriculum";
+import { MARKETING_TRACK, LEVEL_LABELS, SEASON } from "@/lib/curriculum";
 import { loadProfile, loadProgress, levelForXp } from "@/lib/progress";
 import type { Profile, Progress } from "@/lib/types";
 import TabBar from "@/components/TabBar";
@@ -60,6 +60,9 @@ export default function Learn() {
       </header>
 
       <section className="bg-ink text-white tile p-6 mb-10 tilt-l-sm">
+        <p className="font-black text-xs uppercase tracking-wider text-lime mb-2">
+          {SEASON.label} ✳ {SEASON.title}
+        </p>
         <div className="flex items-center justify-between mb-3">
           <p className="font-black text-lg">
             Level: {rank.name}
@@ -94,7 +97,7 @@ export default function Learn() {
 
           return (
             <section key={unit.id}>
-              <div className="flex items-baseline gap-3 mb-5">
+              <div className="flex items-baseline gap-3 mb-3">
                 <span className="chip">{unitDone ? "✓" : unitIndex + 1}</span>
                 <div>
                   <h2 className="text-xl font-black" style={{ letterSpacing: "-0.02em" }}>
@@ -103,6 +106,9 @@ export default function Learn() {
                   <p className="text-ink/50 font-semibold text-sm">{unit.tagline}</p>
                 </div>
               </div>
+              <p className="text-ink/55 font-medium text-sm leading-relaxed mb-5 pl-1">
+                {unit.story}
+              </p>
 
               <div className="flex flex-col gap-4">
                 {unit.lessons.map((lesson, i) => {

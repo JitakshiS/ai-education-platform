@@ -37,13 +37,13 @@ export default function Studio() {
 
   return (
     <main className="flex-1 max-w-xl mx-auto w-full px-5 pt-10 pb-28">
-      <p className="chip tilt-l-sm mb-5">the studio ✳ real practice</p>
+      <p className="chip tilt-l-sm mb-5">the studio ✳ client gigs</p>
       <h1 className="text-3xl font-black mb-2" style={{ letterSpacing: "-0.025em" }}>
-        Missions
+        Your clients are waiting
       </h1>
       <p className="text-ink/60 font-medium mb-8">
-        A live AI workspace with a job to finish. Your coach watches how you
-        work with it and checks off objectives as you earn them.
+        Real companies, real messes, a live AI workspace to fix them in. Wren
+        watches how you work and the client leaves a review when you deliver.
       </p>
 
       <div className="flex flex-col gap-5">
@@ -67,7 +67,10 @@ export default function Studio() {
                 <h2 className="font-black text-lg mb-1" style={{ letterSpacing: "-0.02em" }}>
                   {mission.title}
                 </h2>
-                <p className="text-ink/60 font-medium text-sm">{mission.blurb}</p>
+                <p className="text-ink/60 font-medium text-sm mb-2">{mission.blurb}</p>
+                <p className="text-ink/50 font-bold text-xs uppercase tracking-wider">
+                  client: {mission.client} ✳ {mission.company}
+                </p>
               </div>
             </Link>
           );
@@ -75,7 +78,7 @@ export default function Studio() {
       </div>
 
       <p className="mt-10 text-center text-sm font-semibold text-ink/40">
-        finish lessons to sharpen the instincts you use here
+        every finished gig adds a client review to your reputation
       </p>
 
       <TabBar active="studio" />

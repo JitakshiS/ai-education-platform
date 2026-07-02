@@ -1,7 +1,8 @@
-import type { Profile, Progress } from "./types";
+import type { Profile, Progress, Testimonial } from "./types";
 
 const PROFILE_KEY = "knack.profile";
 const PROGRESS_KEY = "knack.progress";
+const TESTIMONIALS_KEY = "knack.testimonials";
 
 function todayKey(): string {
   return new Date().toISOString().slice(0, 10);
@@ -79,11 +80,30 @@ export function completeMission(missionId: string, xpEarned: number): Progress {
 
 export function resetProgress() {
   localStorage.removeItem(PROGRESS_KEY);
+  localStorage.removeItem(TESTIMONIALS_KEY);
+}
+
+export function loadTestimonials(): Testimonial[] {
+  if (typeof window === "undefined") return [];
+  try {
+    const raw = localStorage.getItem(TESTIMONIALS_KEY);
+    return raw ? (JSON.parse(raw) as Testimonial[]) : [];
+  } catch {
+    return [];
+  }
+}
+
+export function saveTestimonial(t: Testimonial) {
+  const all = loadTestimonials();
+  if (all.some((x) => x.missionId === t.missionId)) return;
+  all.push(t);
+  localStorage.setItem(TESTIMONIALS_KEY, JSON.stringify(all));
 }
 
 export function levelForXp(xp: number): { name: string; next: number } {
   if (xp < 150) return { name: "Explorer", next: 150 };
   if (xp < 350) return { name: "Practitioner", next: 350 };
-  if (xp < 560) return { name: "Operator", next: 560 };
-  return { name: "Fluent", next: xp };
+  if (xp < 600) return { name: "Operator", next: 600 };
+  if (xp < 950) return { name: "Fluent", next: 950 };
+  return { name: "The Fixer", next: xp };
 }

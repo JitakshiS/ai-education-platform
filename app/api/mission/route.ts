@@ -28,8 +28,13 @@ const EVAL_SCHEMA = {
       description:
         "Two or three sentences from the coach about how the session is going, warm and specific. No em dashes.",
     },
+    clientTestimonial: {
+      type: ["string", "null"],
+      description:
+        "ONLY when every objective is met: one or two sentences the fictional client would write about working with this person, in the client's own voice, mentioning something specific they did. Otherwise null. No em dashes.",
+    },
   },
-  required: ["objectives", "coachNote"],
+  required: ["objectives", "coachNote", "clientTestimonial"],
   additionalProperties: false,
 } as const;
 
@@ -61,7 +66,11 @@ export async function POST(request: Request) {
               : "Keep going, one message per objective in preview mode",
         })),
         coachNote:
-          "Preview mode grades loosely. Add an ANTHROPIC_API_KEY and the coach will read your actual conversation.",
+          "Preview mode grades loosely. Add an ANTHROPIC_API_KEY and Wren will read your actual conversation.",
+        clientTestimonial:
+          userTurns >= mission.objectives.length
+            ? `Quick, thoughtful, and easy to work with. ${mission.company} would hire them again tomorrow.`
+            : null,
       },
       demo: true,
     });
@@ -85,11 +94,13 @@ export async function POST(request: Request) {
         format: { type: "json_schema", schema: EVAL_SCHEMA },
       },
       system:
-        "You are the coach on Knack, watching a learner practice working with an AI assistant in a simulated workplace mission. You evaluate the LEARNER's messages only, against the mission objectives. Be fair but honest: an objective counts as met only when the learner genuinely did it, not when they gestured at it. Never use em dashes.",
+        "You are Wren, the coach on Knack, watching a learner practice working with an AI assistant in a simulated workplace gig. You evaluate the LEARNER's messages only, against the mission objectives. Be fair but honest: an objective counts as met only when the learner genuinely did it, not when they gestured at it. Your coachNote is in your voice: warm, sharp-eyed, a little playful, never corporate. Never use em dashes.",
       messages: [
         {
           role: "user",
           content: `Mission scenario: ${mission.scenario}
+
+The client character for the testimonial, if earned: ${mission.client} at ${mission.company}.
 
 Objectives (evaluate in this exact order):
 ${mission.objectives.map((o, i) => `${i + 1}. ${o}`).join("\n")}
